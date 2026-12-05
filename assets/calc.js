@@ -74,6 +74,12 @@
     var annualGross = Math.max(0, Number(input.annual) || 0);
     var mealMonthly = Math.min(Math.max(0, Number(input.meal) || 0), MEAL_LIMIT);
     var dependents = Math.max(1, Math.round(Number(input.dependents) || 1));
+    if (annualGross <= 0) {
+      return { annualGross: 0, nonTaxable: 0, mealMonthly: mealMonthly, totalWage: 0, dependents: dependents,
+        pensionBase: 0, mPension: 0, mHealth: 0, mLtc: 0, mEmploy: 0, mInsurance: 0, annualInsurance: 0,
+        laborIncome: 0, personalDeduction: 0, annualPension: 0, taxBase: 0, calcTax: 0, credit: 0,
+        incomeTax: 0, mIncomeTax: 0, localTax: 0, mLocalTax: 0, netMonthly: 0, netAnnual: 0, effectiveRate: 0 };
+    }
     var nonTaxable = mealMonthly * 12;
     var totalWage = Math.max(0, annualGross - nonTaxable); // 총급여(과세)
     var monthlyTaxable = totalWage / 12;
@@ -155,7 +161,7 @@
     var rawDaily = avgDaily * 0.6;
     // 하한액은 소정근로시간 8시간 기준이며, 상한액이 하한액보다 낮아지면 상한액을 적용
     var daily = Math.min(Math.max(rawDaily, lower), upper);
-    var capped = rawDaily > upper ? 'upper' : (rawDaily < lower ? 'lower' : null);
+    var capped = daily >= upper ? 'upper' : (daily <= lower ? 'lower' : null);
     var days = benefitDays(months, age);
     var total = daily * days;
 

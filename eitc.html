@@ -197,7 +197,7 @@
     }
     $('sub').textContent = msg;
 
-    var phaseTxt = { increase: '점증 구간 (소득이 늘수록 지급액 증가)', flat: '최대 지급 구간', decrease: '점감 구간 (소득이 늘수록 지급액 감소)', none: '해당 없음' }[r.phase];
+    var phaseTxt = !r.eligible ? '요건 미충족' : ({ increase: '점증 구간 (소득이 늘수록 지급액 증가)', flat: '최대 지급 구간', decrease: '점감 구간 (소득이 늘수록 지급액 감소)', none: '해당 없음' }[r.phase]);
     $('kv').innerHTML =
       row('가구 유형', r.label) +
       row('연 총급여액', f.won(r.income)) +
