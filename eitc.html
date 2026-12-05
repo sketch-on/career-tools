@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>근로장려금 자격·지급액 모의확인 (2025~2026) | 단독·홑벌이·맞벌이</title>
+<meta name="description" content="가구 유형과 연 총급여액, 재산 합계를 넣으면 근로장려금 소득·재산 요건 충족 여부와 예상 지급액 구간을 확인할 수 있습니다. 정기·반기 신청 일정도 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="커리어 나침반 도구함">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://sketch-on.github.io/career-tools/eitc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="커리어 나침반 도구함">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="근로장려금 자격·지급액 모의확인 (2025~2026) | 단독·홑벌이·맞벌이">
+<meta property="og:description" content="가구 유형과 연 총급여액, 재산 합계를 넣으면 근로장려금 소득·재산 요건 충족 여부와 예상 지급액 구간을 확인할 수 있습니다. 정기·반기 신청 일정도 정리했습니다.">
+<meta property="og:url" content="https://sketch-on.github.io/career-tools/eitc.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230f766e%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27sans-serif%27 font-size=%2726%27 font-weight=%27bold%27 fill=%27%23fff%27 text-anchor=%27middle%27%3ECN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">CN</span>
+      <span>커리어 나침반 <b>도구함</b><small>취업·연봉·세금 계산기</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      메뉴
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="salary.html">연봉 실수령액</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="charcount.html">글자수 세기</a>
+      <a href="eitc.html" aria-current="page">근로장려금</a>
+      <a href="yearend.html">연말정산 체크</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="위치"><a href="index.html">홈</a> › 근로장려금 모의확인</nav>
+
+  <h1>근로장려금 자격·지급액 모의확인</h1>
+  <p class="lead">가구 유형과 연 총급여액, 재산 합계를 넣으면 <strong>소득·재산 요건</strong>을 충족하는지와
+    <strong>예상 지급액 구간</strong>을 확인할 수 있습니다. 2025년 기준 금액입니다.</p>
+
+  <!-- ad-slot: 상단 배너 -->
+
+  <section class="calc" aria-labelledby="calc-title">
+    <div class="calc-head">
+      <h2 id="calc-title">내 가구 조건으로 확인하기</h2>
+      <p>근로장려금은 신청한 해의 전년도 소득·재산을 기준으로 심사합니다.</p>
+    </div>
+    <div class="calc-body">
+      <div class="field-grid">
+        <div class="field full">
+          <label>가구 유형</label>
+          <div class="radio-row" id="household">
+            <label><input type="radio" name="hh" value="single" checked> 단독가구</label>
+            <label><input type="radio" name="hh" value="one"> 홑벌이 가구</label>
+            <label><input type="radio" name="hh" value="dual"> 맞벌이 가구</label>
+          </div>
+          <span class="hint">단독: 배우자·부양자녀·70세 이상 직계존속 없음 / 홑벌이: 배우자 또는 부양자녀 등이 있으나 소득 1개 / 맞벌이: 배우자와 각각 소득 있음</span>
+        </div>
+        <div class="field">
+          <label for="income">연 총급여액 (만 원)</label>
+          <input type="number" id="income" inputmode="numeric" min="0" step="100" value="2400">
+          <span class="hint">근로소득만 있는 경우 총급여, 사업소득은 소득금액 기준</span>
+        </div>
+        <div class="field">
+          <label for="property">가구원 합산 재산 (만 원)</label>
+          <input type="number" id="property" inputmode="numeric" min="0" step="1000" value="10000">
+          <span class="hint">부동산·금융재산·자동차 등 합계 (2억 4천만 원 미만이어야 함)</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" type="button" id="calcBtn">자격·지급액 확인</button>
+        <button class="btn secondary" type="button" id="resetBtn">초기화</button>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+
+      <div class="result" id="result" aria-live="polite">
+        <h3>예상 근로장려금</h3>
+        <div class="big-amount" id="amount">—<small>원</small></div>
+        <p class="result-sub" id="sub">조건을 입력하면 결과가 나옵니다.</p>
+        <div class="kv" id="kv"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="limit-title">
+    <h2 id="limit-title">가구 유형별 소득·지급 기준 (2025년)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">가구 유형</th><th scope="col" class="num">총소득 요건</th><th scope="col" class="num">최대 지급액</th><th scope="col">구간</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>단독가구</td><td class="num">2,200만 원 미만</td><td class="num">165만 원</td><td>400만 원까지 증가 · 900만 원까지 최대 · 이후 감소</td></tr>
+          <tr><td>홑벌이 가구</td><td class="num">3,200만 원 미만</td><td class="num">285만 원</td><td>700만 원까지 증가 · 1,400만 원까지 최대 · 이후 감소</td></tr>
+          <tr><td>맞벌이 가구</td><td class="num">4,400만 원 미만</td><td class="num">330만 원</td><td>800만 원까지 증가 · 1,700만 원까지 최대 · 이후 감소</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">재산 요건은 가구원 합산 재산이 <strong>2억 4천만 원 미만</strong>이어야 합니다.
+      재산이 1억 7천만 원을 넘으면 지급액이 일정 비율 줄어들 수 있습니다(재산 감액).</p>
+  </section>
+
+  <!-- ad-slot: 본문 중간 -->
+
+  <section class="section" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">신청 일정</h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">구분</th><th scope="col">신청 기간</th><th scope="col">대상 소득</th><th scope="col">지급 시기</th></tr></thead>
+          <tbody>
+            <tr><td>정기 신청</td><td>매년 5월 1일 ~ 5월 31일</td><td>전년도 1~12월 소득</td><td>9월</td></tr>
+            <tr><td>반기 신청 (상반기분)</td><td>9월 1일 ~ 9월 15일</td><td>당해 1~6월 소득</td><td>12월</td></tr>
+            <tr><td>반기 신청 (하반기분)</td><td>다음 해 3월 1일 ~ 3월 15일</td><td>전년 7~12월 소득</td><td>6월</td></tr>
+            <tr><td>기한 후 신청</td><td>12월 1일 ~ 다음 해 5월 31일</td><td>해당 귀속연도 소득</td><td>신청 후 약 3개월</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>2026년 일정은 국세청 홈택스·손택스에서 확인할 수 있습니다. 반기 신청은 근로소득만 있는 거주자 등 일정 요건을
+        충족해야 하며, 반기 신청을 하면 정기 신청 대상에서 제외됩니다.</p>
+      <div class="note info"><strong>자녀장려금도 함께 확인하세요.</strong> 부양자녀가 있다면 근로장려금과 별도로
+        자녀장려금(1인당 최대 100만 원)을 받을 수 있습니다. 두 제도는 소득·재산 요건이 비슷하지만 지급 기준이 다릅니다.</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>근로장려금은 언제 신청해야 하나요?</summary>
+      <div class="a"><p>전년도 소득에 대해 <strong>매년 5월</strong> 정기 신청하고, 9월에 지급받는 것이 기본입니다.
+        반기 신청을 선택하면 3월·9월에 나눠 신청하고 6월·12월에 먼저 받을 수 있습니다. 신청을 놓쳤다면
+        12월 1일부터 다음 해 5월 31일까지 기한 후 신청이 가능하지만, 산정액의 90%만 지급됩니다.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>아르바이트·일용직 소득도 근로장려금 대상인가요?</summary>
+      <div class="a"><p>네. 근로소득이 있는 거주자는 대상이 될 수 있습니다. 다만 총소득이 가구 유형별 기준을 넘지 않아야 하고,
+        재산 요건도 충족해야 합니다. 일용직·프리랜서(사업소득)는 소득 종류와 지급 형태에 따라 신고 방식이 다르니
+        홈택스의 ‘근로장려금 미리보기’로 확인하는 것이 정확합니다.</p></div>
+    </details>
+
+    <details class="faq">
+      <summary>계산 결과와 실제 지급액이 다를 수 있나요?</summary>
+      <div class="a"><p>이 계산기는 가구 유형·총소득·재산만 반영한 근사치입니다. 실제 심사에서는 부양가족 수, 소득 종류(근로·사업·기타),
+        재산 과세표준, 금융재산 비중 등이 반영되어 지급액이 달라집니다. 확정 금액은 국세청 홈택스에서 확인하세요.</p></div>
+    </details>
+  </section>
+
+  <p class="disclaimer">이 계산 결과는 2025년 기준 근로장려금 지급액 표를 단순화한 참고용 근사치입니다. 실제 자격과 지급액은
+    국세청 심사 결과에 따르므로 홈택스(hometax.go.kr) 또는 국세상담센터(126)에서 확인하시기 바랍니다.</p>
+</div>
+
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var err = $('err');
+  var f = CT.fmt;
+
+  function chosenType() {
+    var el = document.querySelector('input[name="hh"]:checked');
+    return el ? el.value : 'single';
+  }
+
+  function run() {
+    var income = CT.parseNum($('income'), 0) * 10000;
+    var property = CT.parseNum($('property'), 0) * 10000;
+    if (income < 0 || property < 0) { CT.showErr(err, '금액은 0 이상으로 입력해 주세요.'); return; }
+    CT.showErr(err, '');
+
+    var r = CT.eitc({ type: chosenType(), income: income, property: property });
+    $('amount').innerHTML = f.num(r.amount) + '<small>원</small>';
+
+    var msg;
+    if (r.eligible) {
+      msg = r.label + ' · 소득·재산 요건 충족 (예상 지급액)';
+    } else if (!r.incomeOk && !r.propertyOk) {
+      msg = '소득 요건과 재산 요건을 모두 충족하지 못합니다.';
+    } else if (!r.incomeOk) {
+      msg = '총소득이 ' + r.label + ' 기준(' + f.manwon(r.cfg.limit) + ' 미만)을 벗어납니다.';
+    } else {
+      msg = '재산 합계가 2억 4천만 원 미만이어야 합니다.';
+    }
+    $('sub').textContent = msg;
+
+    var phaseTxt = { increase: '점증 구간 (소득이 늘수록 지급액 증가)', flat: '최대 지급 구간', decrease: '점감 구간 (소득이 늘수록 지급액 감소)', none: '해당 없음' }[r.phase];
+    $('kv').innerHTML =
+      row('가구 유형', r.label) +
+      row('연 총급여액', f.won(r.income)) +
+      row('가구원 합산 재산', f.won(r.property)) +
+      row('지급 구간', phaseTxt) +
+      '<div class="kv-row total"><span class="k">예상 근로장려금</span><span class="v">' + f.won(r.amount) + '</span></div>';
+  }
+  function row(k, v) {
+    return '<div class="kv-row"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+  }
+
+  ['input', 'change'].forEach(function (ev) {
+    $('income').addEventListener(ev, run);
+    $('property').addEventListener(ev, run);
+    document.querySelectorAll('input[name="hh"]').forEach(function (el) { el.addEventListener(ev, run); });
+  });
+  $('calcBtn').addEventListener('click', run);
+  $('resetBtn').addEventListener('click', function () {
+    $('income').value = 2400; $('property').value = 10000;
+    document.querySelector('input[name="hh"][value="single"]').checked = true;
+    CT.showErr(err, ''); run();
+  });
+  run();
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>
+      <strong>커리어 나침반 도구함</strong>
+      <p class="foot-copy" style="margin-top:8px">취업·이직·연봉 협상에 필요한 계산을 회원가입 없이 브라우저에서 바로.<br>
+      모든 계산은 사용자 기기 안에서만 처리되며 결과가 서버로 전송되지 않습니다.</p>
+      <p class="foot-copy">문의: <a href="mailto:career001@naver.com">career001@naver.com</a></p>
+    </div>
+    <div>
+      <nav class="foot-links" aria-label="바닥글 메뉴">
+        <a href="index.html">홈</a>
+        <a href="about.html">사이트 소개·면책</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="https://blog.naver.com/career001" target="_blank" rel="noopener">커리어 나침반 블로그</a>
+      </nav>
+      <p class="foot-copy" style="margin-top:12px">© <span id="year">2025</span> 커리어 나침반 도구함. 계산 결과는 참고용이며 법적 효력이 없습니다.<br>
+      세율·요율은 2025년 기준으로, 제도 개편 시 실제 금액과 차이가 있을 수 있습니다.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/common.js"></script>
+</body>
+</html>
