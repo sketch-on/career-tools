@@ -1,28 +1,10 @@
-/* 커리어 나침반 도구함 - 공통 스크립트 */
+/* 커리어 나침반 도구함 - 공통 스크립트
+   계산기 페이지 스크립트보다 먼저 실행되도록 <head>에서 불러옵니다.
+   DOM이 필요한 초기화는 DOMContentLoaded 이후에 실행합니다. */
 (function () {
   'use strict';
 
-  // 모바일 메뉴
-  var toggle = document.getElementById('navToggle');
-  var nav = document.getElementById('siteNav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target && e.target.tagName === 'A') {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-
-  // 현재 연도
-  var yr = document.getElementById('year');
-  if (yr) yr.textContent = String(new Date().getFullYear());
-
-  // 숫자/금액 포맷
+  // 숫자/금액 포맷 (즉시 사용 가능해야 함)
   function num(v) {
     if (!isFinite(v)) return '0';
     return Math.round(v).toLocaleString('ko-KR');
@@ -59,4 +41,31 @@
       el.classList.remove('show');
     }
   };
+
+  // DOM 초기화
+  function init() {
+    var toggle = document.getElementById('navToggle');
+    var nav = document.getElementById('siteNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target && e.target.tagName === 'A') {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    var yr = document.getElementById('year');
+    if (yr) yr.textContent = String(new Date().getFullYear());
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
