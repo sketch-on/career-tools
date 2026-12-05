@@ -13,7 +13,8 @@
 - `about.html` 사이트 소개·면책 / `privacy.html` 개인정보처리방침
 
 ## 배포
-GitHub Pages (`main` 브랜치 `/`)로 제공됩니다.
+GitHub Pages (`main` 브랜치 `/`)로 제공되며, 커스텀 도메인 `https://calc.sketchon.kr` 로 서비스합니다.
+`CNAME` 파일에 도메인이 지정되어 있고, DNS에는 `calc` → `sketch-on.github.io` (CNAME) 레코드가 필요합니다.
 기준: 2025년 요율·세율. 제도 개편 시 `assets/calc.js`의 상수와 각 페이지 본문을 함께 갱신하세요.
 
 문의: career001@naver.com

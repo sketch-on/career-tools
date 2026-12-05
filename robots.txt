@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sketch-on.github.io/career-tools/sitemap.xml
+Sitemap: https://calc.sketchon.kr/sitemap.xml
